@@ -352,7 +352,7 @@ function InvoicesContent() {
       <ExportModal 
         open={exportModalOpen} 
         onOpenChange={setExportModalOpen} 
-        filterParams={{ taskId: taskIdFilter, selectedIds }} 
+        filterParams={{ taskId: taskIdFilter, selectedIds, selectedInvoices: invoices.filter(i => selectedIds.includes(i.id)) }} 
       />
 
       {/* 5. 批量打印弹窗 */}
@@ -360,6 +360,7 @@ function InvoicesContent() {
         open={printModalOpen}
         onOpenChange={setPrintModalOpen}
         selectedIds={selectedIds}
+        selectedInvoices={invoices.filter(i => selectedIds.includes(i.id))}
       />
     </div>
   )

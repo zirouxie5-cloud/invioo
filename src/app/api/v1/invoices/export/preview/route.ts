@@ -4,12 +4,13 @@ import { getInvoicesDB } from "@/lib/mock-data"
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { taskId, selectedIds } = body || {};
+    const { taskId, selectedIds, selectedInvoices } = body || {};
 
     let db = getInvoicesDB()
 
-    // 真实的数据过滤逻辑：如果有选中项，则导出选中项；否则如果有任务过滤，则导出该任务的；否则导出全部
-    if (selectedIds && selectedIds.length > 0) {
+    if (selectedInvoices && selectedInvoices.length > 0) {
+      db = selectedInvoices;
+    } else if (selectedIds && selectedIds.length > 0) {
       db = db.filter(inv => selectedIds.includes(inv.id))
     } else if (taskId) {
       db = db.filter(inv => inv.source_task_id === taskId)

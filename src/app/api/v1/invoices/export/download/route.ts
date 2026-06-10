@@ -5,11 +5,13 @@ import ExcelJS from "exceljs"
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { taskId, selectedIds } = body || {};
+    const { taskId, selectedIds, selectedInvoices } = body || {};
 
     let db = getInvoicesDB()
 
-    if (selectedIds && selectedIds.length > 0) {
+    if (selectedInvoices && selectedInvoices.length > 0) {
+      db = selectedInvoices;
+    } else if (selectedIds && selectedIds.length > 0) {
       db = db.filter(inv => selectedIds.includes(inv.id))
     } else if (taskId) {
       db = db.filter(inv => inv.source_task_id === taskId)

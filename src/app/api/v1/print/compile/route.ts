@@ -31,11 +31,13 @@ function numberToChineseUppercase(n: number): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { invoice_ids, company_name } = body || {};
+    const { invoice_ids, company_name, selectedInvoices } = body || {};
 
     let db = getInvoicesDB()
 
-    if (invoice_ids && invoice_ids.length > 0) {
+    if (selectedInvoices && selectedInvoices.length > 0) {
+      db = selectedInvoices;
+    } else if (invoice_ids && invoice_ids.length > 0) {
       db = db.filter(inv => invoice_ids.includes(inv.id))
     }
 

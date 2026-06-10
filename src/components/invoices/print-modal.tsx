@@ -14,9 +14,10 @@ interface PrintModalProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   selectedIds: string[]
+  selectedInvoices?: any[]
 }
 
-export function PrintModal({ open, onOpenChange, selectedIds }: PrintModalProps) {
+export function PrintModal({ open, onOpenChange, selectedIds, selectedInvoices }: PrintModalProps) {
   const [loading, setLoading] = useState(true)
   const [printing, setPrinting] = useState(false)
   const [data, setData] = useState<any>(null)
@@ -29,7 +30,7 @@ export function PrintModal({ open, onOpenChange, selectedIds }: PrintModalProps)
       fetch("/api/v1/print/compile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ invoice_ids: selectedIds })
+        body: JSON.stringify({ invoice_ids: selectedIds, selectedInvoices })
       })
       .then(res => res.json())
       .then(json => {
