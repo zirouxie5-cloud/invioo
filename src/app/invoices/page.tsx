@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Search, RotateCcw, Download, Printer, FileSpreadsheet, Tags, ChevronLeft, ChevronRight, File, Trash2 } from "lucide-react"
@@ -14,7 +14,7 @@ import { ExportModal } from "@/components/invoices/export-modal"
 import { PrintModal } from "@/components/invoices/print-modal"
 import { toast } from "sonner"
 
-export default function InvoicesPage() {
+function InvoicesContent() {
   const searchParams = useSearchParams()
   const defaultTaskId = searchParams?.get('taskId') || ""
   
@@ -362,5 +362,13 @@ export default function InvoicesPage() {
         selectedIds={selectedIds}
       />
     </div>
+  )
+}
+
+export default function InvoicesPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-gray-500">正在加载页面...</div>}>
+      <InvoicesContent />
+    </Suspense>
   )
 }
