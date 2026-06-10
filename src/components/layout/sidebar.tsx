@@ -6,7 +6,7 @@ import { LayoutDashboard, ListTodo, UserCheck, Building2, FileText } from "lucid
 
 const navigation = [
   { name: "总控制台", href: "/", icon: LayoutDashboard },
-  { name: "发票箱/台账", href: "/invoices", icon: FileText },
+  { name: "发票箱", href: "/invoices", icon: FileText },
   { name: "任务中心", href: "/tasks", icon: ListTodo },
   { name: "人工复核", href: "/review", icon: UserCheck },
   { name: "企业后台", href: "/enterprise", icon: Building2 },

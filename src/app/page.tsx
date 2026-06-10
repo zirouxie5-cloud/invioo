@@ -60,7 +60,7 @@ function DashboardContent() {
               <div className="flex gap-3 pt-4">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white" onClick={() => router.push('/tasks/create')}>
                   <PlayCircle className="mr-2 h-5 w-5" />
-                  智能发票处理
+                  快速发票处理
                 </Button>
                 <Button variant="outline" size="lg">查看任务</Button>
               </div>

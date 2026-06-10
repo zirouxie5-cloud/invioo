@@ -229,7 +229,7 @@ export default function InvoicesPage() {
                   <TableCell colSpan={12} className="h-64 text-center text-gray-500">
                     <div className="flex items-center justify-center">
                       <div className="w-5 h-5 border-2 border-[#45C9A8] border-t-transparent rounded-full animate-spin mr-2"></div>
-                      正在加载台账数据...
+                      正在加载发票数据...
                     </div>
                   </TableCell>
                 </TableRow>
