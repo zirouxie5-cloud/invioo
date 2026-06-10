@@ -111,25 +111,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No files uploaded" }, { status: 400 })
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads")
-    try {
-      await fs.access(uploadDir)
-    } catch {
-      await fs.mkdir(uploadDir, { recursive: true })
-    }
-
     const processPromises = files.map(async (file) => {
       const buffer = Buffer.from(await file.arrayBuffer())
       const uniqueName = `${Date.now()}-${Math.random().toString(36).substring(7)}-${file.name}`
-      const filePath = path.join(uploadDir, uniqueName)
-      
-      await fs.writeFile(filePath, buffer)
       
       const fileInfo = {
         id: `file_${Math.random().toString(36).substr(2, 9)}`,
         name: file.name,
         size: file.size,
-        url: `/uploads/${uniqueName}`
+        url: `data:${file.type || 'image/jpeg'};base64,${buffer.toString("base64")}`
       }
 
       let extractedData = null
