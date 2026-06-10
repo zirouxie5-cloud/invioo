@@ -300,12 +300,7 @@ function InvoicesContent() {
                 <Button variant="outline" size="sm" className="h-8 text-xs border-gray-200" onClick={() => setPrintModalOpen(true)}>
                   <Printer className="w-3.5 h-3.5 mr-1.5" /> 批量打印报销单
                 </Button>
-                <Button variant="outline" size="sm" className="h-8 text-xs border-gray-200">
-                  <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5" /> 批量生成凭证
-                </Button>
-                <Button variant="outline" size="sm" className="h-8 text-xs border-gray-200">
-                  <Tags className="w-3.5 h-3.5 mr-1.5" /> 打标签
-                </Button>
+
                 <div className="w-px h-4 bg-gray-200 mx-1"></div>
                 <Button 
                   variant="outline" 
